@@ -1,7 +1,10 @@
 """Offline checks for the model adapters and chat loop without starting the Windows UI."""
 import ast, re, time, json, traceback, pathlib, hashlib, os, urllib.parse
 from unittest.mock import Mock
+import sys
 path=pathlib.Path(__file__).resolve().parents[1]/"monika.py"
+sys.path.insert(0,str(path.parent))
+from club_dialogue import ClubDialogue,NAMES,normalize
 s=path.read_text(encoding="utf8")
 compile(s,str(path),"exec")
 tree=ast.parse(s)
@@ -19,6 +22,8 @@ GIGACHAT_CA=str(path.parent/"certs"/"gigachat.pem")
 TOOLS=[{"function":{"name":name}} for name in ["look_at_screen","weather"]]
 SETTINGS={}
 MEMORY={}
+CLUB=ClubDialogue(MEMORY,SETTINGS)
+is_companion=lambda:False
 EMOTIONS=["happy"]
 memory_prompt=lambda:""
 is_yuri=is_sayori=is_natsuki=lambda:False

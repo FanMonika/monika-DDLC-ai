@@ -9,7 +9,7 @@
 ; ============================================================
 
 #define MyAppName "Monika AI"
-#define MyAppVersion "10.0.0"
+#define MyAppVersion "10.1.0"
 #define MyAppPublisher "Monika AI"
 #define MyAppExeName "Monika.exe"
 
