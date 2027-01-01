@@ -1,6 +1,8 @@
 """Build the portable Windows release. Only the files below are distributed."""
 from pathlib import Path
 import hashlib
+import os
+import re
 import subprocess
 import sys
 import zipfile
@@ -10,7 +12,21 @@ from PyInstaller.archive.readers import CArchiveReader
 root = Path(__file__).resolve().parent
 dist = root / "dist"
 exe = dist / "Monika.exe"
-archive = dist / "monika-DDLC-ai-main_V10.zip"
+
+
+def archive_name(tag):
+    if not tag:
+        source = (root / "monika.py").read_text(encoding="utf-8")
+        version = re.search(r'^APP_VERSION = "([0-9.]+)"', source, re.MULTILINE)
+        if not version:
+            raise ValueError("Missing APP_VERSION")
+        tag = "v" + version.group(1)
+    if not re.fullmatch(r"v[0-9]+[.][0-9]+[.][0-9]+", tag):
+        raise ValueError("Expected a version tag such as v10.1.0")
+    return f"monika-DDLC-ai-main_V{tag[1:]}.zip"
+
+
+archive = dist / archive_name(os.getenv("MONIKA_RELEASE_TAG"))
 
 
 def build():
@@ -43,7 +59,7 @@ def package():
         if z.testzip() or z.namelist() != [p.name for p in files]:
             raise ValueError("Invalid archive")
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-    archive.with_suffix(".zip.sha256").write_text(f"{digest}  {archive.name}\n", encoding="ascii")
+    archive.with_suffix(".zip.sha256").write_text(f"{digest}  {archive.name}\n", encoding="ascii", newline="\n")
     print(archive.name, digest)
 
 
