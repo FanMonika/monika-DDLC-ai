@@ -1,0 +1,7 @@
+mss
+pygame-ce>=2.5
+pystray
+requests
+urllib3
+Pillow
+opencv-python-headless

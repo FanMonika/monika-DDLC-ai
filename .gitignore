@@ -10,9 +10,31 @@ music/
 # --- запускной файл может содержать API-ключи ---
 # если в start_monika.bat нет ключей, эту строку можно удалить
 start_monika.bat
+vtube_token.json
+*.broken
+*.tmp
+
+# --- локальный файл с ключами, если копировал env.example ---
+.env
 
 # --- Python ---
 __pycache__/
 *.pyc
 .venv/
 venv/
+
+# --- сборка exe ---
+build/
+dist/
+*.spec
+Monika.exe
+install_log.txt
+
+*.bak
+*.log
+*.exe
+*.zip
+*.sha256
+installer/release/
+nuitka_dist/
+.env.*
