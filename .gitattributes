@@ -3,3 +3,5 @@
 *.bat text eol=crlf
 *.pem text eol=lf
 *.yml text eol=lf
+*.webp binary
+*.png binary
